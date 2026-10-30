@@ -10,7 +10,7 @@ FILESPATH =+ "${TOPDIR}/../opensource/:"
 
 SRC_URI = "file://qca-nss-wifi-plugins/"
 
-DEPENDS = "virtual/kernel qca-nss-ppe qca-nss-ppe-vp qca-nss-ppe-ds"
+DEPENDS = "virtual/kernel qca-nss-ppe qca-nss-ppe-vp qca-nss-ppe-ds qca-nss-dp"
 
 S = "${WORKDIR}/qca-nss-wifi-plugins"
 
@@ -23,6 +23,7 @@ EXTRA_CFLAGS += " \
     -I${STAGING_INCDIR}/qca-ssdk/fal \
     -I${STAGING_INCDIR}/qca-ssdk/init \
     -I${STAGING_INCDIR}/qca-nss-ppe-vp \
+    -I${STAGING_INCDIR}/qca-nss-dp \
     "
 
 MODULE_EXTRA_SYMBOLS = " \
@@ -30,6 +31,7 @@ MODULE_EXTRA_SYMBOLS = " \
     ${STAGING_INCDIR}/qca-nss-ppe-vp/Module.symvers \
     ${STAGING_INCDIR}/qca-nss-ppe-ds/Module.symvers \
     ${STAGING_INCDIR}/qca-ssdk/Module.symvers \
+    ${STAGING_INCDIR}/qca-nss-dp/Module.symvers \
     "
 
 do_compile() {
