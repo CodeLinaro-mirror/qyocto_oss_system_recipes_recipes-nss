@@ -13,7 +13,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/:"
 SRC_URI = "file://qca-nss-nsm \
           "
 
-DEPENDS:append += "virtual/kernel qca-nss-sfe qca-nss-ecm"
+DEPENDS:append += "virtual/kernel qca-nss-sfe qca-nss-ppe qca-nss-ecm"
 
 S = "${WORKDIR}/qca-nss-nsm/fls"
 
@@ -23,10 +23,12 @@ FLS_MAKE_OPTS += "FLS_ECM_CLASSIFIER_EMESH_ENABLE=y"
 
 EXTRA_CFLAGS += "\
 		-I${STAGING_INCDIR}/qca-nss-sfe \
+		-I${STAGING_INCDIR}/qca-nss-ppe \
 		-I${STAGING_INCDIR}/qca-nss-ecm \
 		"
 MODULE_EXTRA_SYMBOLS += "\
 			${STAGING_INCDIR}/qca-nss-sfe/Module.symvers \
+			${STAGING_INCDIR}/qca-nss-ppe/Module.symvers \
 			${STAGING_INCDIR}/qca-nss-ecm/Module.symvers \
 			"
 
