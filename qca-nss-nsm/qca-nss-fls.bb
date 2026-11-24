@@ -21,6 +21,10 @@ PACKAGES += "kernel-module-fls"
 
 FLS_MAKE_OPTS += "FLS_ECM_CLASSIFIER_EMESH_ENABLE=y"
 
+# PPE STC (ppe_stc_*) is only built by qca-nss-ppe on these SoCs
+FLS_MAKE_OPTS:ipq96xx_64:append = " FLS_PPE_MODE=y"
+FLS_MAKE_OPTS:ipq52xx_64:append = " FLS_PPE_MODE=y"
+
 EXTRA_CFLAGS += "\
 		-I${STAGING_INCDIR}/qca-nss-sfe \
 		-I${STAGING_INCDIR}/qca-nss-ppe \
