@@ -5,8 +5,8 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5
 inherit module
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/:"
-SRCREV = "5e182fbacb112c7adc366621d0097f89247d4265"
-SRC_URI = "git://github.com/Aquantia/linux-aqr-phy-only.git;protocol=https;branch=main \
+SRCREV = "bb019b0532f3b4f4b3db42415d83a4912a18b7c6"
+SRC_URI = "git://git.codelinaro.org/clo/qsdk/linux-aqr-phy-only;protocol=https;branch=github/main \
 file://src"
 
 DEPENDS = "virtual/kernel"
